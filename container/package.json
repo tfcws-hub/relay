@@ -1,0 +1,13 @@
+{
+  "name": "live-relay-container",
+  "private": true,
+  "type": "module",
+  "description": "Live relay: TikTok LIVE events to web pages over WebSocket.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "tiktok-live-connector": "2.5.0",
+    "ws": "^8.18.0"
+  }
+}

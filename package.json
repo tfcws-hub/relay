@@ -1,0 +1,18 @@
+{
+  "name": "live-relay",
+  "private": true,
+  "type": "module",
+  "description": "Live relay: hosted TikTok LIVE events for web pages (Cloudflare Worker + Container).",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "relay:local": "node container/server.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@cloudflare/containers": "^0.3.7"
+  },
+  "devDependencies": {
+    "wrangler": "^4.151.0"
+  }
+}

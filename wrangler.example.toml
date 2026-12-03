@@ -1,0 +1,28 @@
+# Copy to wrangler.toml and fill in your own values. wrangler.toml is not committed.
+name = "live-relay"
+main = "src/index.js"
+compatibility_date = "2025-10-01"
+# account_id = "<your Cloudflare account id>"
+
+[vars]
+# Endpoint that answers `?email=<address>` with the plain text "found_and_active" for accounts
+# allowed to connect.
+CHECK_USER_URL = "https://example.com/check-user"
+# Comma-separated page origins allowed to connect. "http://localhost" allows any local port.
+ALLOWED_ORIGINS = "https://example.com,http://localhost"
+# Optional signing key: `npx wrangler secret put EULER_API_KEY`. Without one, connected pages
+# fetch the signature themselves (see container/presign.mjs).
+
+[[containers]]
+class_name = "RelayContainer"
+image = "./container/Dockerfile"
+instance_type = "basic"
+max_instances = 1
+
+[[durable_objects.bindings]]
+name = "RELAY"
+class_name = "RelayContainer"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RelayContainer"]
